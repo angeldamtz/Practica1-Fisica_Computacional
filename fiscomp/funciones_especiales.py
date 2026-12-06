@@ -81,3 +81,7 @@ def ln(x):
         n += 1
 
     return suma
+
+PI = 3.141592653589793
+def raiz_cuadrada(x):
+    return x**0.5

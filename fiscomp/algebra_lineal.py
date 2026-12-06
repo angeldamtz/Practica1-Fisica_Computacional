@@ -708,3 +708,48 @@ class FactorizacionLU:
         ]
 
         return Matrix(datos)
+
+
+def menos_lambda_identidad(A, lam):
+    n = len(A.data)
+    resultado = []
+
+    for i in range(n):
+        fila = []
+        for j in range(n):
+            valor = A.data[i][j]
+            if i == j:
+                valor -= lam
+            fila.append(valor)
+        resultado.append(fila)
+
+    return resultado
+
+def metodo_qr(A, tolerancia=1e-10, max_iter=1000):
+    n = len(A.data)
+    M = [[float(A.data[i][j]) for j in range(n)] for i in range(n)]
+
+    for _ in range(max_iter):
+        Q = [[0.0 for _ in range(n)] for _ in range(n)]
+        R = [[0.0 for _ in range(n)] for _ in range(n)]
+
+        for j in range(n):
+            v = [M[i][j] for i in range(n)]
+
+            for k in range(j):
+                R[k][j] = sum(Q[i][k] * v[i] for i in range(n))
+                for i in range(n):
+                    v[i] -= R[k][j] * Q[i][k]
+
+            R[j][j] = sum(x*x for x in v) ** 0.5
+
+            if R[j][j] == 0:
+                continue
+
+            for i in range(n):
+                Q[i][j] = v[i] / R[j][j]
+
+        M = [[sum(R[i][k] * Q[k][j] for k in range(n))
+              for j in range(n)] for i in range(n)]
+
+    return [M[i][i] for i in range(n)]
